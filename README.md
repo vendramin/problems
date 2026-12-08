@@ -1,8 +1,10 @@
-Repositorio privado con problemas y algunas soluciones.
+Repositorio privado con problemas y algunas soluciones. En general, para la
+CIMA. 
 
 # Ya enviados
 
 - cartas: 
+- contar: Hay que contrar soluciones de una ecuación modulo $p$. 
 - bandera: El problema está basado en el apéndice de
   https://arxiv.org/abs/2306.02989. 
 

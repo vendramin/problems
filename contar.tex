@@ -1,0 +1,62 @@
+\documentclass[11pt]{amsproc}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\begin{document}
+
+\section*{Problema}
+
+Sea $p$ un número primo. ¿Cuántas soluciones $(x,y,z)\in(\mathbb{Z}/p)^3$ tiene 
+$(x+y+z)^2=xyz$?
+
+\section*{Solución}
+
+La respuesta es $p^2+1$. Si multiplicamos $x$, $y$ y $z$
+por un mismo $t$, el lado izquierdo se multiplica por $t^2$ y el derecho por
+$t^3$. La idea es aprovechar eso. Sea $s=x+y+z$. Hay dos casos a considerar. 
+
+Si $s\ne 0$, entonces $xyz=s^2\ne 0$, así que $x$, $y$ y $z$ no son cero.
+Sean $a=x/s$, $b=y/s$ y $c=z/s$. Entonces $a+b+c=1$, los tres son no nulos
+y la ecuación queda $s^2=s^3abc$, o sea, $s=1/(abc)$.
+
+Al revés, si $a,b,c$ son distintos no nulos y $a+b+c=1$, tomamos $s=1/(abc)$
+y $x=sa$, $y=sb$, $z=sc$. Entonces $x+y+z=s$ y $xyz=s^3abc=s^2$, así que
+$(x,y,z)$ es una solución con $s\ne 0$. Las dos construcciones son una la
+inversa de la otra. Por eso hay tantas soluciones con $s\ne 0$ como 
+$(a,b,c)$ no nulos con $a+b+c=1$.
+
+Contemos esas ternas. Elegimos $a$ y $b$ no nulos, de $(p-1)^2$ maneras, y
+entonces $c=1-a-b$. Hay que descartar los casos en que $c=0$, o sea,
+$b=1-a$. Como $a$ y $b$ no son cero, eso pasa justo cuando $a\ne 0,1$: son
+$p-2$ casos. Entonces hay
+\[
+  (p-1)^2-(p-2)=p^2-3p+3
+\]
+soluciones con $s\ne 0$.
+
+Si $s=0$, entonces $xyz=0$. Hay que contar las ternas con
+$x+y+z=0$ en las que alguna coordenada es cero. Con $x=0$ son las $p$ ternas
+$(0,y,-y)$. Lo mismo pasa con $y=0$ y con $z=0$. Si dos coordenadas son
+cero, la tercera también. Entonces la única terna que se cuenta más de
+una vez es $(0,0,0)$, que aparece tres veces. Hay
+$3p-2$ soluciones con $s=0$.
+
+Sumamos todo: hay $(p^2-3p+3)+(3p-2)=p^2+1$ soluciones. 
+
+\section*{Observaciones}
+
+\begin{enumerate}
+  \item Los primeros valores son $5$, $10$, $26$ y $50$, 
+    para $p=2,3,5,7$. Esto permite adivinar la respuesta. 
+  \item Para una versión más difícil, se podría pedir la cantidad de
+        soluciones de
+        \[
+          (x_1+x_2+\cdots+x_n)^{n-1}=x_1x_2\cdots x_n
+        \]
+        en $(\mathbb{Z}/p)^n$. La respuesta es $p^{n-1}-(-1)^n$. 
+    \end{enumerate}
+
+\end{document}
